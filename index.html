@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Israel Benjamin — Desenvolvedor de Sistemas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #050505; color: #FFFFFF; overflow-x: hidden; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 3px; }
+
+        /* Animations */
+        @keyframes fadeInUpBlur {
+            0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes slideInLeft {
+            0% { opacity: 0; transform: translateX(-40px); filter: blur(6px); }
+            100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+        }
+        @keyframes slideInRight {
+            0% { opacity: 0; transform: translateX(40px); filter: blur(6px); }
+            100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+        }
+        @keyframes scaleIn {
+            0% { opacity: 0; transform: scale(0.9); filter: blur(6px); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59,130,246,0.2); }
+            50% { box-shadow: 0 0 40px rgba(59,130,246,0.4); }
+        }
+        @keyframes typing {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.03; }
+            50% { opacity: 0.07; }
+        }
+        @keyframes progressFill {
+            from { width: 0%; }
+        }
+        @keyframes borderGlow {
+            0%, 100% { border-color: rgba(59,130,246,0.15); }
+            50% { border-color: rgba(59,130,246,0.4); }
+        }
+
+        .anim-up { animation: fadeInUpBlur 0.8s cubic-bezier(0.2,0.8,0.2,1) both; }
+        .anim-left { animation: slideInLeft 0.8s cubic-bezier(0.2,0.8,0.2,1) both; }
+        .anim-right { animation: slideInRight 0.8s cubic-bezier(0.2,0.8,0.2,1) both; }
+        .anim-scale { animation: scaleIn 0.8s cubic-bezier(0.2,0.8,0.2,1) both; }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+        .delay-800 { animation-delay: 800ms; }
+
+        /* Hidden state for scroll-triggered animations */
+        .scroll-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(8px);
+            transition: all 0.8s cubic-bezier(0.2,0.8,0.2,1);
+        }
+        .scroll-visible {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* Background grid */
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Stars */
+        .stars-bg {
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 30% 65%, rgba(255,255,255,0.4), transparent),
+                radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 85% 40%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1px 1px at 45% 90%, rgba(255,255,255,0.4), transparent),
+                radial-gradient(1px 1px at 95% 10%, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 15% 50%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1px 1px at 60% 35%, rgba(255,255,255,0.4), transparent),
+                radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.3), transparent);
+            background-size: 200px 200px;
+        }
+
+        /* Card hover */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2,0.8,0.2,1);
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59,130,246,0.05), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .project-card:hover::before { opacity: 1; }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(59,130,246,0.15), 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(59,130,246,0.3) !important;
+        }
+
+        .skill-card {
+            transition: all 0.3s cubic-bezier(0.2,0.8,0.2,1);
+        }
+        .skill-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59,130,246,0.3) !important;
+            background: rgba(59,130,246,0.05) !important;
+        }
+
+        /* Nav */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3B82F6;
+            transition: width 0.3s;
+            border-radius: 1px;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: #FFFFFF; }
+
+        /* Progress bar animation */
+        .progress-bar-fill {
+            animation: progressFill 1.5s cubic-bezier(0.2,0.8,0.2,1) both;
+        }
+
+        /* Typing cursor */
+        .typing-cursor::after {
+            content: '|';
+            color: #3B82F6;
+            animation: typing 1s infinite;
+            font-weight: 300;
+        }
+
+        /* Contact button glow */
+        .contact-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .contact-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        /* Section label */
+        .section-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #3B82F6;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Toast notification */
+        .toast {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.2,0.8,0.2,1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-grid stars-bg">
+
+    <!-- Background Orbs -->
+    <div class="orb w-[500px] h-[500px] bg-blue-600/10 top-[-200px] left-[-100px] fixed" style="animation: float 8s ease-in-out infinite;"></div>
+    <div class="orb w-[400px] h-[400px] bg-indigo-600/8 bottom-[-150px] right-[-100px] fixed" style="animation: float 10s ease-in-out infinite 2s;"></div>
+    <div class="orb w-[300px] h-[300px] bg-blue-500/5 top-[50%] left-[50%] fixed" style="animation: float 12s ease-in-out infinite 4s;"></div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-4 z-50 mx-auto max-w-6xl px-4 anim-up" id="navbar">
+        <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-xl px-6 py-3">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-oswald font-bold text-sm shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-shadow">
+                    IB
+                </div>
+                <span class="font-oswald font-light text-lg tracking-tight hidden sm:block">Israel Benjamin</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#sobre" class="nav-link text-sm text-neutral-400">Sobre</a>
+                <a href="#habilidades" class="nav-link text-sm text-neutral-400">Habilidades</a>
+                <a href="#projetos" class="nav-link text-sm text-neutral-400">Projetos</a>
+                <a href="#formacao" class="nav-link text-sm text-neutral-400">Formação</a>
+                <a href="#contato" class="contact-btn relative inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Contato
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-[#050505]/95 backdrop-blur-xl flex flex-col">
+        <div class="flex items-center justify-between px-6 py-5">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-oswald font-bold text-sm">IB</div>
+                <span class="font-oswald font-light text-lg">Israel Benjamin</span>
+            </div>
+            <button id="closeMenuBtn" class="p-2 rounded-lg hover:bg-white/5 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div class="flex flex-col items-center justify-center flex-1 gap-8">
+            <a href="#sobre" class="mobile-link text-2xl font-oswald font-light text-neutral-300 hover:text-white transition-colors">Sobre</a>
+            <a href="#habilidades" class="mobile-link text-2xl font-oswald font-light text-neutral-300 hover:text-white transition-colors">Habilidades</a>
+            <a href="#projetos" class="mobile-link text-2xl font-oswald font-light text-neutral-300 hover:text-white transition-colors">Projetos</a>
+            <a href="#formacao" class="mobile-link text-2xl font-oswald font-light text-neutral-300 hover:text-white transition-colors">Formação</a>
+            <a href="#contato" class="mobile-link mt-4 inline-flex items-center gap-2 bg-blue-600 text-white font-semibold px-8 py-3 rounded-xl">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                Contato
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center pt-24 pb-16 px-6">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                <!-- Text -->
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="anim-up delay-100">
+                        <span class="section-label inline-flex items-center gap-2 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></span>
+                            Disponível para oportunidades
+                        </span>
+                    </div>
+
+                    <h1 class="font-oswald font-light text-5xl sm:text-6xl lg:text-[76px] leading-[1.05] tracking-tight mb-6 anim-up delay-200">
+                        Olá, eu sou<br>
+                        <span class="bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent font-normal">Israel Benjamin</span>
+                    </h1>
+
+                    <p class="text-neutral-400 text-lg sm:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 anim-up delay-300">
+                        Estudante de <span class="text-white font-medium">Desenvolvimento de Sistemas</span> no SESI SENAI. Apaixonado por tecnologia, programação e por transformar ideias em código.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start anim-up delay-400">
+                        <a href="#projetos" class="contact-btn relative inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-3.5 rounded-xl transition-colors text-[15px] shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)]">
+                            <i data-lucide="folder-open" class="w-5 h-5"></i>
+                            Ver Projetos
+                        </a>
+                        <a href="#contato" class="inline-flex items-center gap-2 border border-white/10 hover:border-white/20 hover:bg-white/5 text-neutral-300 hover:text-white font-medium px-8 py-3.5 rounded-xl transition-all text-[15px]">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Fale Comigo
+                        </a>
+                    </div>
+
+                    <!-- Quick stats -->
+                    <div class="flex items-center gap-8 mt-12 justify-center lg:justify-start anim-up delay-500">
+                        <div class="text-center">
+                            <div class="font-oswald text-2xl font-light text-white">3+</div>
+                            <div class="text-[11px] text-neutral-500 uppercase tracking-wider mt-1">Projetos</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="font-oswald text-2xl font-light text-white">SESI</div>
+                            <div class="text-[11px] text-neutral-500 uppercase tracking-wider mt-1">SENAI</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="font-oswald text-2xl font-light text-white">2025</div>
+                            <div class="text-[11px] text-neutral-500 uppercase tracking-wider mt-1">Início</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avatar / Visual -->
+                <div class="flex-shrink-0 anim-scale delay-300">
+                    <div class="relative">
+                        <!-- Glow ring -->
+                        <div class="absolute -inset-4 rounded-full bg-gradient-to-br from-blue-500/20 to-indigo-600/20 blur-2xl" style="animation: pulse-glow 3s ease-in-out infinite;"></div>
+                        <!-- Avatar container -->
+                        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full border-2 border-white/10 bg-[#0A0A0A] flex items-center justify-center overflow-hidden" style="animation: float 6s ease-in-out infinite;">
+                            <div class="text-center">
+                                <div class="text-7xl sm:text-8xl mb-2">👨‍💻</div>
+                                <div class="text-xs text-neutral-500 font-mono">&lt;dev /&gt;</div>
+                            </div>
+                        </div>
+                        <!-- Floating badges -->
+                        <div class="absolute -top-2 -right-2 bg-[#121212] border border-white/10 rounded-xl px-3 py-2 shadow-xl" style="animation: float 5s ease-in-out infinite 1s;">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 rounded-md bg-orange-500/20 flex items-center justify-center">
+                                    <i data-lucide="code-2" class="w-3.5 h-3.5 text-orange-400"></i>
+                                </div>
+                                <span class="text-xs font-medium">HTML/CSS</span>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-2 -left-4 bg-[#121212] border border-white/10 rounded-xl px-3 py-2 shadow-xl" style="animation: float 6s ease-in-out infinite 2s;">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 rounded-md bg-yellow-500/20 flex items-center justify-center">
+                                    <i data-lucide="braces" class="w-3.5 h-3.5 text-yellow-400"></i>
+                                </div>
+                                <span class="text-xs font-medium">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-1/2 -right-8 bg-[#121212] border border-white/10 rounded-xl px-3 py-2 shadow-xl" style="animation: float 7s ease-in-out infinite 0.5s;">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 rounded-md bg-blue-500/20 flex items-center justify-center">
+                                    <i data-lucide="database" class="w-3.5 h-3.5 text-blue-400"></i>
+                                </div>
+                                <span class="text-xs font-medium">SQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOBRE MIM ==================== -->
+    <section id="sobre" class="relative py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="scroll-hidden" data-anim="up">
+                <span class="section-label">Sobre Mim</span>
+                <h2 class="font-oswald font-light text-3xl sm:text-4xl mt-3 mb-4 tracking-tight">
+                    Quem sou eu<span class="text-blue-500">.</span>
+                </h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-blue-500 to-transparent mb-12"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+                <!-- Text content -->
+                <div class="lg:col-span-3 scroll-hidden" data-anim="up" data-delay="100">
+                    <div class="bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-8 sm:p-10">
+                        <p class="text-neutral-300 text-lg leading-relaxed mb-6">
+                            Sou o <span class="text-white font-medium">Israel Benjamin</span>, um jovem estudante que descobriu na programação muito mais do que uma profissão — encontrei um <span class="text-blue-400">verdadeiro propósito</span>. Atualmente, curso <span class="text-white font-medium">Desenvolvimento de Sistemas</span> no SESI SENAI, onde venho construindo uma base sólida em lógica de programação, desenvolvimento web e banco de dados.
+                        </p>
+                        <p class="text-neutral-400 leading-relaxed mb-6">
+                            O que mais me motiva é a curiosidade. Sempre que aprendo algo novo, quero colocar em prática imediatamente. Gosto de entender como as coisas funcionam por trás da tela e de criar soluções que realmente resolvem problemas. Acredito que o aprendizado contínuo é o caminho para se tornar um profissional de excelência.
+                        </p>
+                        <p class="text-neutral-400 leading-relaxed">
+                            Fora do código, sou alguém que valoriza o <span class="text-neutral-200">trabalho em equipe</span>, a comunicação clara e a dedicação. Estou pronto para contribuir, aprender com profissionais experientes e dar o meu melhor em cada oportunidade que surgir.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Info cards -->
+                <div class="lg:col-span-2 flex flex-col gap-4">
+                    <div class="scroll-hidden" data-anim="right" data-delay="200">
+                        <div class="bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-colors">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-neutral-500 uppercase tracking-wider">Localização</div>
+                                    <div class="text-sm font-medium">Brasil</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-hidden" data-anim="right" data-delay="300">
+                        <div class="bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-colors">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+                                    <i data-lucide="graduation-cap" class="w-5 h-5 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-neutral-500 uppercase tracking-wider">Status</div>
+                                    <div class="text-sm font-medium">Cursando — Desenvolvimento de Sistemas</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-hidden" data-anim="right" data-delay="400">
+                        <div class="bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-colors">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                                    <i data-lucide="heart" class="w-5 h-5 text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-neutral-500 uppercase tracking-wider">Paixão</div>
+                                    <div class="text-sm font-medium">Tecnologia & Inovação</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-hidden" data-anim="right" data-delay="500">
+                        <div class="bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-colors">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                    <i data-lucide="rocket" class="w-5 h-5 text-orange-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-neutral-500 uppercase tracking-wider">Foco atual</div>
+                                    <div class="text-sm font-medium">Front-end & Lógica de Programação</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HABILIDADES ==================== -->
+    <section id="habilidades" class="relative py-24 px-6">
+        <!-- Subtle divider -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <div class="max-w-6xl mx-auto">
+            <div class="scroll-hidden" data-anim="up">
+                <span class="section-label">Habilidades</span>
+                <h2 class="font-oswald font-light text-3xl sm:text-4xl mt-3 mb-4 tracking-tight">
+                    O que sei fazer<span class="text-blue-500">.</span>
+                </h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-blue-500 to-transparent mb-4"></div>
+                <p class="text-neutral-400 max-w-lg mb-12">Conhecimentos que venho adquirindo durante minha formação, sempre em evolução.</p>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Skill 1 -->
+                <div class="scroll-hidden skill-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 cursor-default" data-anim="up" data-delay="100">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                            <i data-lucide="brain" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600 font-mono">01</span>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-2">Lógica de Programação</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed mb-4">Raciocínio lógico aplicado à criação de algoritmos, estruturas condicionais, loops e funções.</p>
+                    <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="scroll-hidden skill-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 cursor-default" data-anim="up" data-delay="200">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                            <i data-lucide="code-2" class="w-6 h-6 text-orange-400"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600 font-mono">02</span>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-2">HTML & CSS</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed mb-4">Estruturação semântica de páginas web, estilização com CSS, Flexbox, Grid e responsividade.</p>
+                    <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full bg-gradient-to-r from-orange-500 to-orange-400 rounded-full" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="scroll-hidden skill-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 cursor-default" data-anim="up" data-delay="300">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center">
+                            <i data-lucide="braces" class="w-6 h-6 text-yellow-400"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600 font-mono">03</span>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-2">JavaScript</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed mb-4">Manipulação do DOM, eventos, lógica de programação client-side e interatividade nas páginas.</p>
+                    <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full bg-gradient-to-r from-yellow-500 to-yellow-400 rounded-full" style="width: 60%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="scroll-hidden skill-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 cursor-default" data-anim="up" data-delay="400">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+                            <i data-lucide="monitor" class="w-6 h-6 text-green-400"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600 font-mono">04</span>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-2">Desenvolvimento de Sistemas</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed mb-4">Compreensão do ciclo de desenvolvimento, desde o planejamento até a implementação de soluções.</p>
+                    <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full bg-gradient-to-r from-green-500 to-green-400 rounded-full" style="width: 65%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="scroll-hidden skill-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 cursor-default" data-anim="up" data-delay="500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center">
+                            <i data-lucide="database" class="w-6 h-6 text-indigo-400"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600 font-mono">05</span>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-2">Banco de Dados</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed mb-4">Modelagem básica, consultas SQL, criação de tabelas e relações entre dados.</p>
+                    <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full bg-gradient-to-r from-indigo-500 to-indigo-400 rounded-full" style="width: 55%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 6 -->
+                <div class="scroll-hidden skill-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 cursor-default" data-anim="up" data-delay="600">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center">
+                            <i data-lucide="users" class="w-6 h-6 text-pink-400"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600 font-mono">06</span>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-2">Trabalho em Equipe & Resolução de Problemas</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed mb-4">Comunicação, colaboração em projetos em grupo e pensamento analítico para encontrar soluções.</p>
+                    <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full bg-gradient-to-r from-pink-500 to-pink-400 rounded-full" style="width: 85%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJETOS ==================== -->
+    <section id="projetos" class="relative py-24 px-6">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <div class="max-w-6xl mx-auto">
+            <div class="scroll-hidden" data-anim="up">
+                <span class="section-label">Projetos</span>
+                <h2 class="font-oswald font-light text-3xl sm:text-4xl mt-3 mb-4 tracking-tight">
+                    O que já construí<span class="text-blue-500">.</span>
+                </h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-blue-500 to-transparent mb-4"></div>
+                <p class="text-neutral-400 max-w-lg mb-12">Cada projeto é uma oportunidade de aprender algo novo e colocar a mão na massa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Project 1: Site Pessoal -->
+                <div class="scroll-hidden project-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl overflow-hidden" data-anim="up" data-delay="100">
+                    <!-- Project Image -->
+                    <div class="relative h-48 bg-gradient-to-br from-blue-600/20 to-indigo-800/10 overflow-hidden">
+                        <div class="absolute inset-0 bg-grid opacity-50"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-2xl bg-[#121212] border border-white/10 flex items-center justify-center mx-auto mb-3 shadow-2xl">
+                                    <i data-lucide="globe" class="w-8 h-8 text-blue-400"></i>
+                                </div>
+                                <span class="font-mono text-xs text-neutral-500">meusite.com.br</span>
+                            </div>
+                        </div>
+                        <!-- Status badge -->
+                        <div class="absolute top-4 right-4 bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg">
+                            Concluído
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Site Pessoal</h3>
+                        <p class="text-sm text-neutral-500 leading-relaxed mb-5">
+                            Meu primeiro site completo, criado para apresentar quem sou, minhas habilidades e projetos. Foi o projeto que me fez entender como a web realmente funciona.
+                        </p>
+
+                        <div class="mb-5">
+                            <div class="text-[10px] uppercase tracking-wider text-neutral-600 mb-3">Tecnologias</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 bg-orange-500/10 text-orange-400 text-[11px] font-medium rounded-lg">HTML5</span>
+                                <span class="px-2.5 py-1 bg-blue-500/10 text-blue-400 text-[11px] font-medium rounded-lg">CSS3</span>
+                                <span class="px-2.5 py-1 bg-yellow-500/10 text-yellow-400 text-[11px] font-medium rounded-lg">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/[0.05]">
+                            <div class="flex items-center gap-2 text-xs text-neutral-500">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-blue-400"></i>
+                                <span>Aprendi: responsividade, semântica e DOM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Sistema de Cadastro -->
+                <div class="scroll-hidden project-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl overflow-hidden" data-anim="up" data-delay="200">
+                    <div class="relative h-48 bg-gradient-to-br from-green-600/15 to-emerald-800/10 overflow-hidden">
+                        <div class="absolute inset-0 bg-grid opacity-50"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="space-y-2 w-48">
+                                <div class="bg-[#121212]/90 border border-white/10 rounded-lg p-3">
+                                    <div class="text-[9px] text-neutral-500 font-mono mb-1">NOME</div>
+                                    <div class="h-3 bg-white/10 rounded w-3/4"></div>
+                                </div>
+                                <div class="bg-[#121212]/90 border border-white/10 rounded-lg p-3">
+                                    <div class="text-[9px] text-neutral-500 font-mono mb-1">EMAIL</div>
+                                    <div class="h-3 bg-white/10 rounded w-2/3"></div>
+                                </div>
+                                <div class="bg-blue-600/30 border border-blue-500/30 rounded-lg p-2 text-center">
+                                    <span class="text-[10px] font-semibold text-blue-300">CADASTRAR</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg">
+                            Concluído
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Sistema de Cadastro de Usuários</h3>
+                        <p class="text-sm text-neutral-500 leading-relaxed mb-5">
+                            Sistema com interface para cadastro, listagem e exclusão de usuários. Conecta o front-end com operações de armazenamento e manipulação de dados.
+                        </p>
+
+                        <div class="mb-5">
+                            <div class="text-[10px] uppercase tracking-wider text-neutral-600 mb-3">Tecnologias</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 bg-orange-500/10 text-orange-400 text-[11px] font-medium rounded-lg">HTML5</span>
+                                <span class="px-2.5 py-1 bg-blue-500/10 text-blue-400 text-[11px] font-medium rounded-lg">CSS3</span>
+                                <span class="px-2.5 py-1 bg-yellow-500/10 text-yellow-400 text-[11px] font-medium rounded-lg">JavaScript</span>
+                                <span class="px-2.5 py-1 bg-indigo-500/10 text-indigo-400 text-[11px] font-medium rounded-lg">LocalStorage</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/[0.05]">
+                            <div class="flex items-center gap-2 text-xs text-neutral-500">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-blue-400"></i>
+                                <span>Aprendi: CRUD, validação de formulários e persistência</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Projeto Escolar -->
+                <div class="scroll-hidden project-card bg-[#0A0A0A] border border-white/[0.06] rounded-2xl overflow-hidden" data-anim="up" data-delay="300">
+                    <div class="relative h-48 bg-gradient-to-br from-purple-600/15 to-violet-800/10 overflow-hidden">
+                        <div class="absolute inset-0 bg-grid opacity-50"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="bg-[#121212]/90 border border-white/10 rounded-xl p-4 w-52 shadow-2xl">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
+                                    <span class="text-[8px] text-neutral-600 font-mono ml-auto">gestao.py</span>
+                                </div>
+                                <div class="space-y-1.5 font-mono text-[9px]">
+                                    <div><span class="text-purple-400">def</span> <span class="text-blue-300">media</span>(notas):</div>
+                                    <div class="pl-3"><span class="text-purple-400">return</span> <span class="text-yellow-300">sum</span>(notas)/<span class="text-green-300">len</span>(notas)</div>
+                                    <div class="mt-2"><span class="text-neutral-600"># Gestão de notas</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg">
+                            Escolar
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">Sistema de Gestão de Notas</h3>
+                        <p class="text-sm text-neutral-500 leading-relaxed mb-5">
+                            Projeto desenvolvido como atividade escolar para gerenciar notas de alunos: cálculo de médias, situação (aprovado/reprovado) e relatórios simples.
+                        </p>
+
+                        <div class="mb-5">
+                            <div class="text-[10px] uppercase tracking-wider text-neutral-600 mb-3">Tecnologias</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 bg-green-500/10 text-green-400 text-[11px] font-medium rounded-lg">Python</span>
+                                <span class="px-2.5 py-1 bg-indigo-500/10 text-indigo-400 text-[11px] font-medium rounded-lg">SQL</span>
+                                <span class="px-2.5 py-1 bg-orange-500/10 text-orange-400 text-[11px] font-medium rounded-lg">HTML/CSS</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/[0.05]">
+                            <div class="flex items-center gap-2 text-xs text-neutral-500">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-blue-400"></i>
+                                <span>Aprendi: integração front/back, SQL básico e lógica</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FORMAÇÃO ==================== -->
+    <section id="formacao" class="relative py-24 px-6">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <div class="max-w-6xl mx-auto">
+            <div class="scroll-hidden" data-anim="up">
+                <span class="section-label">Formação</span>
+                <h2 class="font-oswald font-light text-3xl sm:text-4xl mt-3 mb-4 tracking-tight">
+                    Minha trajetória<span class="text-blue-500">.</span>
+                </h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-blue-500 to-transparent mb-12"></div>
+            </div>
+
+            <div class="max-w-2xl">
+                <!-- Timeline -->
+                <div class="relative pl-8">
+                    <!-- Timeline line -->
+                    <div class="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/50 via-blue-500/20 to-transparent"></div>
+
+                    <!-- Item 1 -->
+                    <div class="scroll-hidden relative mb-10" data-anim="left" data-delay="100">
+                        <div class="absolute -left-8 top-1.5 w-[22px] h-[22px] rounded-full bg-[#050505] border-2 border-blue-500 flex items-center justify-center">
+                            <div class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div>
+                        </div>
+                        <div class="bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="font-semibold text-[15px]">Desenvolvimento de Sistemas</h3>
+                                    <p class="text-blue-400 text-sm">SESI SENAI</p>
+                                </div>
+                                <span class="text-[11px] text-neutral-600 font-mono bg-white/5 px-3 py-1 rounded-lg self-start">2025 — Cursando</span>
+                            </div>
+                            <p class="text-sm text-neutral-500 leading-relaxed">
+                                Formação técnica com foco em programação, desenvolvimento web, banco de dados e lógica de programação. Ambiente prático com projetos reais e professores experientes do mercado.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-2 py-0.5 bg-white/5 text-neutral-400 text-[10px] rounded-md">Lógica de Programação</span>
+                                <span class="px-2 py-0.5 bg-white/5 text-neutral-400 text-[10px] rounded-md">HTML/CSS</span>
+                                <span class="px-2 py-0.5 bg-white/5 text-neutral-400 text-[10px] rounded-md">JavaScript</span>
+                                <span class="px-2 py-0.5 bg-white/5 text-neutral-400 text-[10px] rounded-md">SQL</span>
+                                <span class="px-2 py-0.5 bg-white/5 text-neutral-400 text-[10px] rounded-md">Python</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Extra -->
+                    <div class="scroll-hidden relative" data-anim="left" data-delay="200">
+                        <div class="absolute -left-8 top-1.5 w-[22px] h-[22px] rounded-full bg-[#050505] border-2 border-neutral-700 flex items-center justify-center">
+                            <div class="w-2 h-2 rounded-full bg-neutral-600"></div>
+                        </div>
+                        <div class="bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="font-semibold text-[15px]">Estudos Autônomos & Cursos Online</h3>
+                                    <p class="text-neutral-400 text-sm">Plataformas diversas</p>
+                                </div>
+                                <span class="text-[11px] text-neutral-600 font-mono bg-white/5 px-3 py-1 rounded-lg self-start">Contínuo</span>
+                            </div>
+                            <p class="text-sm text-neutral-500 leading-relaxed">
+                                Além da formação formal, busco constantemente complementar meus estudos com cursos online, tutoriais, documentações e prática diária. Acredito que o autodidatismo é essencial na área de tecnologia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OBJETIVO ==================== -->
+    <section class="relative py-24 px-6">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <div class="max-w-6xl mx-auto">
+            <div class="scroll-hidden" data-anim="scale">
+                <div class="relative bg-gradient-to-br from-blue-600/10 via-[#0A0A0A] to-indigo-600/10 border border-blue-500/15 rounded-3xl p-10 sm:p-14 text-center overflow-hidden">
+                    <!-- Background decoration -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-indigo-500/5 rounded-full blur-3xl"></div>
+                    <div class="absolute inset-0 bg-grid opacity-30"></div>
+
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-6" style="animation: float 5s ease-in-out infinite;">
+                            <i data-lucide="target" class="w-8 h-8 text-blue-400"></i>
+                        </div>
+
+                        <span class="section-label">Objetivo Profissional</span>
+
+                        <h2 class="font-oswald font-light text-3xl sm:text-4xl mt-3 mb-6 tracking-tight">
+                            Para onde quero ir<span class="text-blue-500">.</span>
+                        </h2>
+
+                        <p class="text-neutral-300 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+                            Estou em busca da minha <span class="text-white font-medium">primeira oportunidade profissional</span> como <span class="text-blue-400 font-medium">desenvolvedor iniciante ou estagiário</span> na área de tecnologia. Meu objetivo é ingressar em uma equipe onde eu possa aprender com profissionais experientes, contribuir com meu esforço e dedicação, e crescer tecnicamente a cada dia.
+                        </p>
+
+                        <p class="text-neutral-500 text-sm leading-relaxed max-w-xl mx-auto mb-10">
+                            Não busco apenas um emprego — busco um ambiente onde eu possa evoluir, ser desafiado e ajudar a construir algo significativo. Estou disposto a me dedicar ao máximo para isso.
+                        </p>
+
+                        <a href="#contato" class="contact-btn relative inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-xl transition-colors shadow-[0_0_30px_rgba(37,99,235,0.3)] hover:shadow-[0_0_40px_rgba(37,99,235,0.5)]">
+                            <i data-lucide="handshake" class="w-5 h-5"></i>
+                            Vamos conversar?
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTATO ==================== -->
+    <section id="contato" class="relative py-24 px-6">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <div class="max-w-6xl mx-auto">
+            <div class="scroll-hidden" data-anim="up">
+                <span class="section-label">Contato</span>
+                <h2 class="font-oswald font-light text-3xl sm:text-4xl mt-3 mb-4 tracking-tight">
+                    Vamos se conectar<span class="text-blue-500">.</span>
+                </h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-blue-500 to-transparent mb-4"></div>
+                <p class="text-neutral-400 max-w-lg mb-12">Estou aberto a oportunidades, sugestões ou apenas um bom papo sobre tecnologia.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Email -->
+                <a href="mailto:benjamin.ben1925@gmail.com" class="scroll-hidden group bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-all hover:transform hover:-translate-y-1" data-anim="up" data-delay="100">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
+                        <i data-lucide="mail" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-1">E-mail</h3>
+                    <p class="text-sm text-neutral-500 group-hover:text-neutral-300 transition-colors break-all">benjamin.ben1925@gmail.com</p>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/in/israel-benjamin" target="_blank" class="scroll-hidden group bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-all hover:transform hover:-translate-y-1" data-anim="up" data-delay="200">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
+                        <i data-lucide="linkedin" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-1">LinkedIn</h3>
+                    <p class="text-sm text-neutral-500 group-hover:text-neutral-300 transition-colors">linkedin.com/in/israel-benjamin</p>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/israelbenjamin" target="_blank" class="scroll-hidden group bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-6 hover:border-blue-500/20 transition-all hover:transform hover:-translate-y-1" data-anim="up" data-delay="300">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4 group-hover:bg-purple-500/20 transition-colors">
+                        <i data-lucide="github" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="font-semibold text-[15px] mb-1">GitHub</h3>
+                    <p class="text-sm text-neutral-500 group-hover:text-neutral-300 transition-colors">github.com/israelbenjamin</p>
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="mt-12 scroll-hidden" data-anim="up" data-delay="400">
+                <div class="bg-[#0A0A0A] border border-white/[0.06] rounded-2xl p-8 sm:p-10">
+                    <h3 class="font-semibold text-lg mb-6">Envie uma mensagem</h3>
+                    <form id="contactForm" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="text-xs text-neutral-500 uppercase tracking-wider mb-2 block">Nome</label>
+                                <input type="text" id="formName" placeholder="Seu nome" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-blue-500/40 focus:bg-white/[0.07] transition-all">
+                            </div>
+                            <div>
+                                <label class="text-xs text-neutral-500 uppercase tracking-wider mb-2 block">E-mail</label>
+                                <input type="email" id="formEmail" placeholder="seu@email.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-blue-500/40 focus:bg-white/[0.07] transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-neutral-500 uppercase tracking-wider mb-2 block">Assunto</label>
+                            <input type="text" id="formSubject" placeholder="Sobre o que deseja falar?" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-blue-500/40 focus:bg-white/[0.07] transition-all">
+                        </div>
+                        <div>
+                            <label class="text-xs text-neutral-500 uppercase tracking-wider mb-2 block">Mensagem</label>
+                            <textarea id="formMessage" rows="4" placeholder="Escreva sua mensagem aqui..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-blue-500/40 focus:bg-white/[0.07] transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="contact-btn relative inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-3.5 rounded-xl transition-colors text-[15px] shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)]">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative py-10 px-6 border-t border-white/[0.05]">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-oswald font-bold text-[10px]">IB</div>
+                    <span class="text-sm text-neutral-500">© 2025 Israel Benjamin. Todos os direitos reservados.</span>
+                </div>
+                <div class="flex items-center gap-1 text-sm text-neutral-600">
+                    Feito com <i data-lucide="heart" class="w-3.5 h-3.5 text-red-500 mx-1"></i> e muito código
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-[70] bg-[#121212] border border-green-500/20 rounded-xl px-5 py-4 shadow-2xl flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+        </div>
+        <div>
+            <div class="text-sm font-medium">Mensagem enviada!</div>
+            <div class="text-xs text-neutral-500">Obrigado pelo contato, responderei em breve.</div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ===== Mobile Menu =====
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // ===== Scroll-triggered Animations =====
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -10% 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const animType = el.dataset.anim;
+                    const delay = el.dataset.delay || 0;
+
+                    setTimeout(() => {
+                        el.classList.add('scroll-visible');
+                    }, parseInt(delay));
+
+                    observer.unobserve(el);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-hidden').forEach(el => observer.observe(el));
+
+        // ===== Contact Form =====
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('formName').value.trim();
+            const email = document.getElementById('formEmail').value.trim();
+            const message = document.getElementById('formMessage').value.trim();
+
+            if (!name || !email || !message) {
+                showToastError('Por favor, preencha pelo menos nome, e-mail e mensagem.');
+                return;
+            }
+
+            // Simulate sending
+            const btn = contactForm.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<svg class="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="opacity-25"></circle><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="opacity-75"></path></svg> Enviando...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                contactForm.reset();
+                lucide.createIcons();
+
+                // Show success toast
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 4000);
+            }, 1500);
+        });
+
+        function showToastError(msg) {
+            toast.innerHTML = `
+                <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </div>
+                <div>
+                    <div class="text-sm font-medium">Ops!</div>
+                    <div class="text-xs text-neutral-500">${msg}</div>
+                </div>
+            `;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                // Reset toast to success version
+                setTimeout(() => {
+                    toast.innerHTML = `
+                        <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-sm font-medium">Mensagem enviada!</div>
+                            <div class="text-xs text-neutral-500">Obrigado pelo contato, responderei em breve.</div>
+                        </div>
+                    `;
+                }, 400);
+            }, 3000);
+        }
+
+        // ===== Navbar scroll effect =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+
+            if (currentScroll > 100) {
+                navbar.style.opacity = currentScroll > lastScroll ? '0.6' : '1';
+            } else {
+                navbar.style.opacity = '1';
+            }
+
+            navbar.style.transition = 'opacity 0.3s';
+            lastScroll = currentScroll;
+        });
+
+        navbar.addEventListener('mouseenter', () => navbar.style.opacity = '1');
+        navbar.addEventListener('mouseleave', () => {
+            if (window.scrollY > 100) navbar.style.opacity = '0.6';
+        });
+    </script>
+</body>
+</html>
